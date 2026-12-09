@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in | JRCB</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: #f1f5f9; color: #172033; font: 16px/1.5 system-ui, sans-serif; }
+        main { width: min(100%, 410px); padding: 36px; border: 1px solid #e2e8f0; border-radius: 18px; background: white; box-shadow: 0 18px 50px #17203312; }
+        h1 { margin: 0 0 6px; font-size: 1.8rem; }
+        p { margin: 0 0 24px; color: #64748b; }
+        label { display: block; margin: 16px 0 6px; font-weight: 600; }
+        input { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 9px; font: inherit; }
+        input:focus { outline: 3px solid #bfdbfe; border-color: #2563eb; }
+        button { width: 100%; margin-top: 22px; padding: 12px; border: 0; border-radius: 9px; background: #1d4ed8; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+        button:hover { background: #1e40af; }
+        #error { display: none; margin: 0 0 16px; padding: 10px 12px; border-radius: 8px; background: #fef2f2; color: #b91c1c; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Welcome back</h1>
+        <p>Sign in to manage student and teacher records.</p>
+        <div id="error" role="alert">Username or password is incorrect. Please try again.</div>
+        <form action="/login" method="post">
+            <label for="username">Username</label>
+            <input id="username" name="username" autocomplete="username" required autofocus>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button type="submit">Sign in</button>
+        </form>
+    </main>
+    <script>
+        if (new URLSearchParams(window.location.search).has("error")) {
+            document.getElementById("error").style.display = "block";
+        }
+    </script>
+</body>
+</html>

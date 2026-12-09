@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fb">
+    <title>Dashboard | JRCB Records</title>
+    <style>
+        :root { color-scheme: light; --ink: #17243a; --muted: #708099; --blue: #315ee8; --line: #e6ebf2; }
+        * { box-sizing: border-box; }
+        body { min-height: 100vh; margin: 0; background: #f4f7fb; color: var(--ink); font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+        .topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 max(6vw, 24px); background: #fff; border-bottom: 1px solid var(--line); }
+        .brand { display: flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: -.02em; }
+        .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: #e9efff; color: var(--blue); font-size: 19px; }
+        .brand small { display: block; color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: .04em; }
+        .signout { padding: 9px 15px; border: 1px solid var(--line); border-radius: 9px; background: white; color: #45546c; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; }
+        .signout:hover { border-color: #cbd5e1; background: #f8fafc; }
+        main { width: min(100% - 48px, 1050px); margin: 0 auto; padding: 64px 0 72px; }
+        .eyebrow { margin: 0 0 10px; color: var(--blue); font-size: 12px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+        h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.12; letter-spacing: -.045em; }
+        .intro { max-width: 570px; margin: 14px 0 38px; color: var(--muted); font-size: 16px; }
+        .section-heading { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+        .section-heading h2 { margin: 0; font-size: 15px; letter-spacing: -.01em; }
+        .section-heading span { color: var(--muted); font-size: 12px; }
+        .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+        .card { position: relative; min-height: 220px; display: flex; flex-direction: column; padding: 25px; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: white; color: inherit; text-decoration: none; box-shadow: 0 8px 24px #21395b08; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+        .card:hover { transform: translateY(-3px); border-color: #cbd8fc; box-shadow: 0 15px 34px #21395b12; }
+        .icon { width: 46px; height: 46px; display: grid; place-items: center; margin-bottom: 22px; border-radius: 13px; background: #eef2ff; color: var(--blue); }
+        .icon.teacher { background: #eaf8f4; color: #13866d; }
+        .icon svg { width: 23px; height: 23px; }
+        .card h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -.025em; }
+        .card p { max-width: 320px; margin: 0; color: var(--muted); font-size: 13px; }
+        .card-action { display: flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 19px; color: var(--blue); font-size: 13px; font-weight: 700; }
+        .card-action span { transition: transform .18s ease; }
+        .card:hover .card-action span { transform: translateX(4px); }
+        footer { margin-top: 42px; color: #94a0b2; font-size: 12px; }
+        @media (max-width: 620px) { .topbar { height: 68px; padding: 0 20px; } main { width: min(100% - 40px, 440px); padding-top: 44px; } .cards { grid-template-columns: 1fr; gap: 13px; } .card { min-height: 205px; } .section-heading span { display: none; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand"><div class="brand-mark" aria-hidden="true">J</div><div>JRCB Records<small>Campus management</small></div></div>
+        <form action="/logout" method="post"><button class="signout" type="submit">Sign out</button></form>
+    </header>
+    <main>
+        <p class="eyebrow">Workspace</p>
+        <h1>Good day, Admin</h1>
+        <p class="intro">Manage your campus records from one place. Choose a section to view and update its records.</p>
+        <div class="section-heading"><h2>Record management</h2><span>Select a section to get started</span></div>
+        <section class="cards" aria-label="Record management sections">
+            <a class="card" href="/students">
+                <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                <h3>Students</h3><p>View student records, add new students, and keep their information up to date.</p>
+                <div class="card-action">Manage students <span aria-hidden="true">→</span></div>
+            </a>
+            <a class="card" href="/teachers">
+                <div class="icon teacher" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5Z"/><path d="M6 12v5c3.5 3 8.5 3 12 0v-5"/></svg></div>
+                <h3>Teachers</h3><p>View teacher records, add staff members, and update their details.</p>
+                <div class="card-action">Manage teachers <span aria-hidden="true">→</span></div>
+            </a>
+        </section>
+        <footer>JRCB Records · Campus management</footer>
+    </main>
+</body>
+</html>
